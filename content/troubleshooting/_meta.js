@@ -12,5 +12,6 @@ export default {
   license: 'License Issues',
   profileSpaces: 'Linked Browsers & Profiles',
   browserProfilesMissing: 'Missing Browser Profiles',
+  websiteIcons: 'Website Icons on Work Networks',
   mcp: 'MCP Setup Issues'
 }
