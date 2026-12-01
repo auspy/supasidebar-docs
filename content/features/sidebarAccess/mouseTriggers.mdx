@@ -32,10 +32,14 @@ Requires [Accessibility permission](/gettingStarted/permissions#accessibility) i
 |---------|-------------|
 | **Active Zones** | Which screen edges show the sidebar |
 | **Edge Sensitivity** | How close to the screen edge your mouse needs to be |
-| **Hover Delay** | How long to hold the mouse at the edge before the sidebar appears (increase if it triggers by accident) |
+| **Hover Delay** | How long to hold the mouse at the edge before the sidebar appears, from 0 to 2 seconds. At **0s** the sidebar appears the moment your cursor reaches the edge. Increase it if the sidebar opens by accident |
 | **Exit Distance** | How far the mouse can drift from the edge before the trigger resets. It doesn't change when the sidebar hides |
 
 ![Mouse Triggers](/assets/mouse%20triggers.jpeg)
+
+## Stage Manager
+
+Stage Manager keeps its recent apps strip at the left or right edge of the screen. When a mouse trigger is on for that same edge, SupaSidebar shows a **Stage Manager** tip that offers to turn off that edge's trigger, so the two don't open together. Your other edges keep working. See [Make room for Stage Manager](/features/sidebar#behavior) to keep an open sidebar clear of the strip.
 
 ## Troubleshooting
 

@@ -35,6 +35,14 @@ After you copy a page's address with `Cmd Shift C`, the **URL Copied** notice ha
 
 Deleting a folder moves its links, including the ones in its subfolders, to the [Trash](/features/trash). The **Folder Removed** notice offers **Undo**, which brings back the folders and every link in them. Deleting a single link works the same way with **Link Removed**.
 
+## Undo a saved page
+
+In **1.8.0 and later**, the **Page Saved** notice after `Cmd Shift S` offers **Undo**, so a page saved by mistake comes right back out without opening the sidebar. Saving a tab with the star in [Live Tabs](/features/liveTabs) shows the same notice, and clicking a filled star removes the page, also with **Undo**.
+
+## See which route opened a link
+
+When an [Air Traffic Control](/features/airTrafficControl) route opens a link somewhere it wouldn't have gone otherwise, a notice names the route and offers **Edit Route**. A link that lands where it would have opened anyway shows nothing, and links routed close together share one notice.
+
 ## Mute a kind of notice
 
 Each kind of notice has its own switch in **Preferences → General → Notifications**.
@@ -49,6 +57,7 @@ Each kind of notice has its own switch in **Preferences → General → Notifica
 | **Add from Finder** | Files or folders added from Finder |
 | **Paste Link** | **Link Added** after pasting a URL into the sidebar |
 | **Link Removed** | The **Undo** notice after deleting a link or folder |
+| **Links Opened by a Route** | The route notice after Air Traffic Control opens a link elsewhere |
 
 Error notices always appear and can't be muted, because they tell you what to fix.
 

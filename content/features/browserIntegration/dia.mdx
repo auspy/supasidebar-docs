@@ -1,6 +1,11 @@
+---
+title: "Dia browser integration - Live Tabs and profiles"
+description: "How SupaSidebar works with the Dia browser on Mac. Live Tabs, Copy URL, Save Page, and linking spaces to Dia profiles in 1.8.0 and later."
+---
+
 # Dia browser integration
 
-Dia is supported in SupaSidebar with one caveat: you can link Dia as a whole to a space, but you can't link individual Dia profiles to spaces yet. Everything else works.
+SupaSidebar works with the Dia browser on Mac. It shows Dia's open tabs in Live Tabs, copies and saves the current page, opens links in Dia, and from 1.8.0 links each space to its own Dia profile.
 
 ## What works
 
@@ -10,9 +15,11 @@ Dia is supported in SupaSidebar with one caveat: you can link Dia as a whole to 
 - **[Air Traffic Control](/features/airTrafficControl)** - URL rules can route links into Dia.
 - **History access** for command-panel search.
 
-## What doesn't work yet
+## Dia profiles
 
-- **Per-profile [Profile Spaces](/features/profileSpaces).** You can link the whole Dia browser to a space, but you can't link individual Dia profiles to separate spaces (the way you can with Chrome, Brave, or Edge). If you need profile-level isolation, use one of those browsers instead.
+In **SupaSidebar 1.8.0 and later**, you can link a space to one Dia profile, the same way as a Chrome, Brave or Edge profile. Links from that space open in the Dia profile you picked. Earlier versions link only the whole Dia browser.
+
+A Dia window shows one profile at a time, and you can switch it. SupaSidebar treats a window as belonging to the profile it shows right now, so Live Tabs and space switching follow the profile on screen. See [Browser Profiles](/features/profileSpaces).
 
 See the full matrix in [Browser Support](/gettingStarted/browserSupport).
 
@@ -53,4 +60,4 @@ See [Permissions](/gettingStarted/permissions) for setup steps, or [Reset Permis
 - [Browser Integration](/features/browserIntegration) - Overview of integration modes
 - [Browser Support](/gettingStarted/browserSupport) - Full matrix of per-browser capabilities
 - [Live Tabs](/features/liveTabs) - Real-time tab tracking
-- [Browser Profiles](/features/profileSpaces) - Per-profile space linking (Chrome/Brave/Edge)
+- [Browser Profiles](/features/profileSpaces) - Per-profile space linking (Chrome, Brave, Edge, Dia and more)
