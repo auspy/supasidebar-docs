@@ -1,0 +1,34 @@
+---
+title: "Website icons on a work network"
+description: "Which servers SupaSidebar contacts to load website icons, and how to stop it using DuckDuckGo's icon service on a company network that blocks it."
+---
+
+# Website icons on a work network
+
+## Problem
+
+Your company's network or firewall reports that SupaSidebar is trying to reach DuckDuckGo, and your IT team blocks it. Changing other settings doesn't stop it.
+
+## Cause
+
+SupaSidebar shows a small icon next to every saved website. To find that icon quickly, it first asks an icon service, then falls back to the website itself. Icons are saved on your Mac and refreshed about once a week, so these requests keep coming back over time.
+
+| Link | Asked first | Then |
+|------|-------------|------|
+| Most websites | DuckDuckGo's icon service, `icons.duckduckgo.com` | The website itself, its page, then its parent domain |
+| Google links (`*.google.com`) | Google's own icon files on `ssl.gstatic.com`, `www.gstatic.com` and `calendar.google.com` | Google's icon service `t1.gstatic.com`, then DuckDuckGo, then the website itself |
+
+DuckDuckGo fetches the icon for SupaSidebar, so the website never sees your request. Only the website's domain, like `example.com`, is sent, never the full link or the page.
+
+## Turn off icon services
+
+{/* Keep in sync with: swiftapp/supasidebar/Views/Preferences/Components/IconServicesPreferenceRow.swift (row title) */}
+
+In the 1.8 beta and later, you can stop SupaSidebar from using these icon services.
+
+1. Open **Preferences → About → Privacy**. You can also type "icons" in Settings search.
+2. Turn off **Use Icon Services**.
+
+From then on, SupaSidebar loads icons only from each website and its parent domain. Google links still use Google's own icon files on `gstatic.com`, the same ones Google's pages load, but never Google's or DuckDuckGo's icon services. The change applies to the next icon, with no restart.
+
+> Icons SupaSidebar already saved stay as they are. A website that has no icon of its own, or that your network also blocks, shows a plain placeholder icon instead.
