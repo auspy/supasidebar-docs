@@ -1,11 +1,29 @@
 ---
-title: "Fix Accessibility and browser access"
-description: "Check actual browser window access, troubleshoot Smart Attach, and recover Accessibility or Automation permissions for SupaSidebar."
+title: "Fix Accessibility, Automation and other permissions"
+description: "Which permission does what, how to check browser window access, and how to recover Accessibility, Automation, System Events and Files & Folders for SupaSidebar."
 ---
 
 # Fix Accessibility and browser access
 
 An enabled Accessibility toggle and successful browser access are different checks. If macOS reports permission granted but Smart Attach does not work, start by checking whether SupaSidebar can read a browser window. A failure can involve permissions, browser communication, or the current window; it does not identify the cause by itself.
+
+## Which permission does what
+
+{/* Keep in sync with: content/gettingStarted/permissions.mdx (same table) and swiftapp/supasidebar/Models/SystemPermission.swift (names and panes) */}
+
+All of these are in **System Settings → Privacy & Security**. The last two columns name the page to open there.
+
+| Permission | What it's for | What stops working without it | macOS 26 and earlier | macOS 27 |
+| --- | --- | --- | --- | --- |
+| **Accessibility** | Mouse to edge, Smart Attach, moving browser windows, Live Tabs for Firefox and DuckDuckGo, profile Space switching | Those features | **Accessibility** | 27.0 to 27.2: **Device Control and Data Access**. 27.3: **System & App Protection Override** |
+| **Automation**, one switch per browser | Live Tabs, Save Page, Copy URL, opening links in the right window | That browser's tabs and page actions | **Automation**, then SupaSidebar, then the browser | Same |
+| **System Events** (part of Automation) | Safari profiles, opening a link when the browser has no window, bringing some browser windows forward | Links open in Safari's default profile, some windows stay behind | **Automation**, then SupaSidebar, then **System Events** | Same |
+| **Files & Folders**, one switch per browser | Chrome, Brave and Edge profile names, tabs of a Space linked to one Chrome profile, Firefox Live Tabs, top sites from history, SupaView sign-in import, bookmark import | Those features for that browser | Not needed | **Files & Folders**, then SupaSidebar, then the browser |
+| **Full Disk Access** (optional) | Importing Safari bookmarks and sign-ins | Safari import only. You can export Safari bookmarks as HTML instead | **Full Disk Access** | Same |
+
+macOS asks for Accessibility, Automation and System Events the first time SupaSidebar needs them. It never asks for Files & Folders or Full Disk Access. On macOS 27 the browser shows up under SupaSidebar in **Files & Folders**, turned off, after the first blocked read.
+
+**Preferences → Permission Status** shows each of these with its state and a button that opens the right page.
 
 ## Check browser access in Preferences
 
@@ -59,7 +77,7 @@ Try these steps when browser access fails even though Accessibility is enabled:
 
 1. Save any work in the browser. Quit and reopen the browser and SupaSidebar, then check again.
 2. If the check still fails, **quit SupaSidebar completely** using its Quit command. Closing the sidebar alone is not the same as quitting the app.
-3. Open **System Settings > Privacy & Security > Accessibility**.
+3. Open **System Settings > Privacy & Security > Accessibility**. On macOS 27.0 to 27.2 it's called **Device Control and Data Access**. On macOS 27.3, click **System & App Protection Override** instead.
 4. Select SupaSidebar and use the **Remove (-)** button to remove its Accessibility entry. Authenticate if macOS asks. If the controls are unavailable on a managed Mac, contact your administrator.
 5. Use **Add (+)** to select the SupaSidebar app you normally launch, usually in **Applications**. Enable its toggle.
 6. Relaunch that copy of SupaSidebar, open a browser window, and return to **Permission Status > Check again**.
@@ -96,6 +114,24 @@ Automation is separate from Accessibility. To check it:
 5. Return to Permission Status and click **Check again**.
 
 The **Check again** action does not request Automation access. **Grant access** can open a browser and request permission.
+
+## System Events is off
+
+If SupaSidebar shows **SupaSidebar can't use System Events**, Safari profiles and some window moves can't work.
+
+1. Open **System Settings > Privacy & Security > Automation**.
+2. Under **SupaSidebar**, turn on **System Events**.
+3. Try the action again. **Permission Status > Automation > System Events** shows the result after **Check again**.
+
+## macOS 27 blocks a browser's files
+
+On macOS 27, a toast or card that says macOS blocks a browser's profiles, tab links, history, cookies or bookmarks means its **Files & Folders** switch is off.
+
+1. Open **System Settings > Privacy & Security > Files & Folders**.
+2. Under **SupaSidebar**, turn on the browser named in the message, for example **Google Chrome**.
+3. Return to SupaSidebar. Profile lists and Live Tabs check again by themselves. For an import, run it again.
+
+If the browser isn't listed or the switch doesn't help, turn on **Full Disk Access** for SupaSidebar instead, then quit and reopen SupaSidebar. More in [Some browser profiles are missing](/troubleshooting/browserProfilesMissing#macos-27-blocks-the-profile-list).
 
 ## A linked space shows a permission warning
 
