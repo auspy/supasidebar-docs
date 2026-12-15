@@ -1,15 +1,33 @@
 ---
-title: "Permissions setup - Automation and Accessibility explained"
-description: "What SupaSidebar's Automation and Accessibility permissions do, why granting them is safe, and how to scope them with the Privacy Blocklist."
+title: "Permissions setup - every permission SupaSidebar uses"
+description: "What each SupaSidebar permission does, where to turn it on on macOS 26 and 27, why granting them is safe, and how to scope them with the Privacy Blocklist."
 ---
 
 # Setting Up Permissions
 
-SupaSidebar requires **Automation** and **Accessibility** permissions for browser integration and shortcuts.
+SupaSidebar needs **Automation** and **Accessibility** for browser integration and shortcuts. A few features also need **System Events**, **Files & Folders** (macOS 27) or **Full Disk Access** (only for importing from Safari).
+
+## Every permission at a glance
+
+{/* Keep in sync with: content/troubleshooting/permissions.mdx (same table) and swiftapp/supasidebar/Models/SystemPermission.swift (names and panes) */}
+
+All of these are in **System Settings → Privacy & Security**. The last two columns name the page to open there.
+
+| Permission | What it's for | What stops working without it | macOS 26 and earlier | macOS 27 |
+| --- | --- | --- | --- | --- |
+| **Accessibility** | Mouse to edge, Smart Attach, moving browser windows, Live Tabs for Firefox and DuckDuckGo, profile Space switching | Those features | **Accessibility** | 27.0 to 27.2: **Device Control and Data Access**. 27.3: **System & App Protection Override** |
+| **Automation**, one switch per browser | Live Tabs, Save Page, Copy URL, opening links in the right window | That browser's tabs and page actions | **Automation**, then SupaSidebar, then the browser | Same |
+| **System Events** (part of Automation) | Safari profiles, opening a link when the browser has no window, bringing some browser windows forward | Links open in Safari's default profile, some windows stay behind | **Automation**, then SupaSidebar, then **System Events** | Same |
+| **Files & Folders**, one switch per browser | Chrome, Brave and Edge profile names, tabs of a Space linked to one Chrome profile, Firefox Live Tabs, top sites from history, SupaView sign-in import, bookmark import | Those features for that browser | Not needed | **Files & Folders**, then SupaSidebar, then the browser |
+| **Full Disk Access** (optional) | Importing Safari bookmarks and sign-ins | Safari import only. You can export Safari bookmarks as HTML instead | **Full Disk Access** | Same |
+
+macOS asks for Accessibility, Automation and System Events the first time SupaSidebar needs them. It never asks for Files & Folders or Full Disk Access. On macOS 27 the browser shows up under SupaSidebar in **Files & Folders**, turned off, after the first blocked read.
 
 ## Check Permission Status
 
-Open **Preferences → Permission Status** to check Accessibility and browser Automation access, see which features depend on each permission, and open the relevant System Settings page. Use **Check again** after changing a permission.
+Open **Preferences → Permission Status** to see every permission in the table above, which features depend on each one, and a button that opens the right System Settings page. Use **Check again** after changing a permission.
+
+In the 1.8 beta, Permission Status also lists System Events, Files & Folders (macOS 27 only, one row per installed browser that uses it) and Full Disk Access (only when Safari is installed). Full Disk Access shows as **Off** when it isn't on. That is fine unless you want to import from Safari.
 
 **Ready** means the required permission is granted; the feature can still be turned off in its own settings. Browser Automation access is separate for each browser. **Grant access** may open a browser and show a macOS permission prompt.
 
@@ -38,7 +56,7 @@ When you first use browser shortcuts, macOS will prompt for permission. Click **
 
 Accessibility permission is required for copying text, mouse triggers, and interacting with browsers. Keyboard shortcuts that interact with browsers (like save page, copy URL, and open in another browser) also require this permission.
 
-1. Go to **System Settings → Privacy & Security → Accessibility** ([open directly](x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility))
+1. Go to **System Settings → Privacy & Security → Accessibility** ([open directly](x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility)). On macOS 27.0 to 27.2 this page is called **Device Control and Data Access**. On macOS 27.3, open **Privacy & Security** and click **System & App Protection Override**.
 2. Find **SupaSidebar** and enable the checkbox
 
 ![Accessibility](/assets/accessibility%20mouse%20triggers.jpeg)
@@ -46,6 +64,34 @@ Accessibility permission is required for copying text, mouse triggers, and inter
 > After granting access, return to SupaSidebar and use **Check again** if needed. If access still fails, follow [Permissions troubleshooting](/troubleshooting/permissions).
 
 > If a browser shortcut doesn't respond, check Accessibility permission first. SupaSidebar shows a note on shortcuts that require this permission in **Preferences → Shortcuts**.
+
+## System Events
+
+System Events is a switch under **Automation**, next to your browsers. SupaSidebar uses it to open Safari profiles, to open a link when the browser has no window yet, and to bring some browser windows forward.
+
+1. Go to **System Settings → Privacy & Security → Automation**
+2. Under **SupaSidebar**, turn on **System Events**
+
+If it's off, SupaSidebar shows **SupaSidebar can't use System Events** with a button that opens Automation.
+
+## Files & Folders (macOS 27)
+
+macOS 27 stops other apps from reading the data folders of Chrome, Brave, Edge and Firefox, and it doesn't ask first. SupaSidebar reads these folders for profile names, the tabs of a Space linked to one Chrome profile, Firefox Live Tabs, your top sites, SupaView sign-in import and bookmark import.
+
+1. Go to **System Settings → Privacy & Security → Files & Folders** ([open directly](x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders))
+2. Under **SupaSidebar**, turn on each browser listed, for example **Google Chrome**
+3. Back in SupaSidebar, open **Preferences → Permission Status** and click **Check again**
+
+A browser shows up under SupaSidebar only after SupaSidebar has tried to read it once. Opening **Permission Status** does that read. See [Some browser profiles are missing](/troubleshooting/browserProfilesMissing#macos-27-blocks-the-profile-list) if profiles still don't show.
+
+## Full Disk Access (only for Safari import)
+
+macOS only lets apps read Safari's bookmarks and cookies with **Full Disk Access**. SupaSidebar needs it only while you import from Safari, or while SupaView keeps Safari sign-ins in sync. You can turn it off again after importing.
+
+1. Go to **System Settings → Privacy & Security → Full Disk Access** ([open directly](x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles))
+2. Turn on **SupaSidebar**
+
+Prefer not to? Export your bookmarks from Safari (**File → Export Bookmarks…**) and import the HTML file instead.
 
 ## Is it safe to grant Automation and Accessibility to SupaSidebar?
 
