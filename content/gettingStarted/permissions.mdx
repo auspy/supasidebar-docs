@@ -23,11 +23,13 @@ All of these are in **System Settings → Privacy & Security**. The last two col
 
 macOS asks for Accessibility, Automation and System Events the first time SupaSidebar needs them. It never asks for Files & Folders or Full Disk Access. On macOS 27 the browser shows up under SupaSidebar in **Files & Folders**, turned off, after the first blocked read.
 
+If a switch is already on but SupaSidebar still says it's off, turn it off and on again, then click **Check again** in **Preferences → Permission Status**.
+
 ## Check Permission Status
 
 Open **Preferences → Permission Status** to see every permission in the table above, which features depend on each one, and a button that opens the right System Settings page. Use **Check again** after changing a permission.
 
-In the 1.8 beta, Permission Status also lists System Events, Files & Folders (macOS 27 only, one row per installed browser that uses it) and Full Disk Access (only when Safari is installed). Full Disk Access shows as **Off** when it isn't on. That is fine unless you want to import from Safari.
+In SupaSidebar 1.8.0 and later, Permission Status also lists System Events, Files & Folders (macOS 27 only, one row per installed browser that uses it) and Full Disk Access (only when Safari is installed). Full Disk Access shows as **Off** when it isn't on. That is fine unless you want to import from Safari.
 
 **Ready** means the required permission is granted; the feature can still be turned off in its own settings. Browser Automation access is separate for each browser. **Grant access** may open a browser and show a macOS permission prompt.
 
