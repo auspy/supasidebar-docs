@@ -1,0 +1,7 @@
+# SupaSidebar Documentation - https://docs.supasidebar.com
+User-agent: *
+Allow: /
+Disallow: /_pagefind/
+
+# Sitemap
+Sitemap: https://docs.supasidebar.com/sitemap.xml

@@ -13,7 +13,25 @@ export async function generateMetadata(props) {
   }
 
   const { metadata } = await importPage(params.mdxPath);
-  return metadata;
+  const canonicalPath = params.mdxPath?.length
+    ? `/${params.mdxPath.join("/")}`
+    : "/";
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata?.alternates,
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      siteName: "SupaSidebar Docs",
+      type: "website",
+      images: ["/opengraph-image.png"],
+      ...metadata?.openGraph,
+      ...(metadata?.title ? { title: metadata.title } : {}),
+      ...(metadata?.description ? { description: metadata.description } : {}),
+      url: canonicalPath,
+    },
+  };
 }
 
 const Wrapper = getMDXComponents().wrapper;
