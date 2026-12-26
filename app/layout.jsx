@@ -12,6 +12,25 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "SupaSidebar",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logo.png`,
+      },
+      sameAs: [
+        "https://x.com/supasidebar",
+        "https://instagram.com/supasidebar",
+        "https://github.com/auspy",
+        "https://linkedin.com/company/supasidebar",
+        "https://discord.gg/47eSkJQfSz",
+        "https://alternativeto.net/software/supasidebar/",
+        "https://www.youtube.com/@supasidebarapp",
+      ],
+    },
+    {
       "@type": "WebSite",
       "@id": `${DOCS_URL}/#website`,
       name: "SupaSidebar Documentation",
@@ -37,10 +56,13 @@ const structuredData = {
 export const metadata = {
   metadataBase: new URL("https://docs.supasidebar.com"),
   title: "SupaSidebar Documentation",
-  description: "Complete guide to SupaSidebar, the macOS app that brings Arc's sidebar to every browser - one sidebar for tabs, bookmarks, files, and apps across Safari, Chrome, and more.",
+  description: "Official docs for SupaSidebar, the macOS sidebar app for every browser - manage tabs, bookmarks, files, and apps across Safari, Chrome, and more.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "SupaSidebar Documentation",
-    description: "Complete guide to SupaSidebar, the macOS app that brings Arc's sidebar to every browser - one sidebar for tabs, bookmarks, files, and apps across Safari, Chrome, and more.",
+    description: "Official docs for SupaSidebar, the macOS sidebar app for every browser - manage tabs, bookmarks, files, and apps across Safari, Chrome, and more.",
     siteName: "SupaSidebar Docs",
     type: "website",
     url: "https://docs.supasidebar.com",
@@ -49,7 +71,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "SupaSidebar Documentation",
-    description: "Complete guide to SupaSidebar, the macOS app that brings Arc's sidebar to every browser - one sidebar for tabs, bookmarks, files, and apps across Safari, Chrome, and more.",
+    description: "Official docs for SupaSidebar, the macOS sidebar app for every browser - manage tabs, bookmarks, files, and apps across Safari, Chrome, and more.",
     images: ["/opengraph-image.png"],
   },
 };
